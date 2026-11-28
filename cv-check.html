@@ -1,0 +1,542 @@
+<!-- test -->
+<p>hi</p><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HR-Eye CV Check · Meryhan Magdy</title>
+<meta name="description" content="Upload your CV, get a recruiter-style review and an improved CV you can download. Nothing is saved.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2EADE; --box:#E9E0D1; --card:#FBF7F0; --ink:#262428; --muted:#5E5A55; --line:#D8CDBB;
+  --olive:#8F8233; --olive-soft:#E3DCBC; --band:#262428; --gold:#CDBF6A;
+  --red:#A63A2C; --amber:#9A6A12; --green:#3F6B3A;
+  --red-soft:#F1D9D3; --amber-soft:#F2E3C1; --green-soft:#D9E5D4;
+  --btn-bg:#262428; --btn-ink:#CDBF6A; --sheet:#FFFFFF; --sheet-ink:#1d1c1e;
+  --mark:#FFF1A8;
+  --r:14px;
+}
+:root[data-theme="dark"]{
+  --paper:#161517; --box:#211F22; --card:#2A272C; --ink:#F2EADE; --muted:#B2AB9F; --line:#413C44;
+  --olive:#CDBF6A; --olive-soft:#3B3722; --band:#0E0D0F; --gold:#CDBF6A;
+  --red:#E58272; --amber:#E3B357; --green:#86C47F;
+  --red-soft:#4A2A25; --amber-soft:#493A1B; --green-soft:#263A24;
+  --btn-bg:#CDBF6A; --btn-ink:#161517; --sheet:#F7F2E9; --sheet-ink:#1d1c1e;
+  --mark:#6B5E12;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.eyebrow,.btn,.label{font-family:Archivo,Inter,sans-serif;text-transform:uppercase}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--olive);outline-offset:2px;border-radius:6px}
+
+/* top band */
+.band{background:var(--band);color:#F2EADE}
+.band-in{max-width:1240px;margin:0 auto;padding:34px 24px 38px;display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:end}
+.eyebrow{color:var(--gold);font-weight:700;font-size:13px;letter-spacing:.18em;margin:0 0 10px}
+.band h1{margin:0;font-weight:900;font-size:clamp(40px,7vw,84px);line-height:.95;letter-spacing:-.01em}
+.quote{border-inline-start:3px solid var(--gold);padding-inline-start:18px;justify-self:end;max-width:460px}
+.quote .ar{font-family:Amiri,serif;font-size:clamp(21px,2.4vw,28px);line-height:1.7;margin:0;direction:rtl;text-align:right}
+.quote .by{font-size:13px;color:var(--gold);margin:8px 0 0;letter-spacing:.04em}
+.theme{position:absolute;top:14px;right:16px;background:transparent;color:#F2EADE;border:1px solid #5a555c;border-radius:999px;padding:6px 12px;font:600 12px Inter;cursor:pointer}
+.band{position:relative}
+
+/* layout */
+main{max-width:1240px;margin:0 auto;padding:28px 24px 56px;display:grid;grid-template-columns:minmax(320px,410px) 1fr;gap:28px;align-items:start}
+.panel{background:var(--box);border-radius:var(--r);padding:22px;position:sticky;top:16px}
+.panel h2{margin:0 0 14px;font-size:18px;font-weight:800;letter-spacing:.06em}
+.field{margin:0 0 18px}
+.label{display:block;font-weight:700;font-size:13px;letter-spacing:.09em;margin:0 0 6px}
+.label i{font:500 12px Inter;text-transform:none;letter-spacing:0;color:var(--muted);margin-inline-start:6px}
+.hint{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+input[type=text],textarea{width:100%;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:12px 13px;font:inherit}
+textarea{min-height:110px;resize:vertical}
+input[type=text]:focus,textarea:focus{border-color:var(--olive);outline:none;box-shadow:0 0 0 3px var(--olive-soft)}
+.tabs{display:flex;gap:6px;background:var(--card);padding:4px;border-radius:10px;border:1.5px solid var(--line);margin-bottom:10px}
+.tab{flex:1;border:0;background:transparent;color:var(--muted);font:600 14px Inter;padding:9px;border-radius:7px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--olive-soft);color:var(--ink)}
+.drop{border:2px dashed var(--olive);background:var(--card);border-radius:12px;padding:26px 16px;text-align:center;cursor:pointer;transition:.15s}
+.drop.over{background:var(--olive-soft);transform:scale(1.01)}
+.drop strong{display:block;font-size:15px}
+.drop span{font-size:13.5px;color:var(--muted)}
+.drop .fname{color:var(--ink);font-weight:600;word-break:break-all;margin-top:8px;display:block}
+.drop .fstat{margin-top:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--btn-bg);color:var(--btn-ink);border:0;border-radius:10px;padding:14px 22px;font-weight:800;font-size:15px;letter-spacing:.1em;cursor:pointer}
+.btn:hover{filter:brightness(1.12)}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn.block{width:100%}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--olive);padding:9px 14px;font-size:12px}
+.fine{font-size:13px;color:var(--muted);margin:12px 0 0;text-align:center}
+.err{background:var(--red-soft);color:var(--red);border-radius:10px;padding:11px 13px;font-size:14.5px;font-weight:500;margin:0 0 14px}
+.err:empty{display:none}
+
+/* report */
+.report{min-width:0}
+.empty{background:var(--box);border-radius:var(--r);padding:34px 28px}
+.empty h2{margin:0 0 10px;font-size:22px;font-weight:800;letter-spacing:.04em}
+.empty ul{margin:12px 0 0;padding-inline-start:20px;color:var(--muted)}
+.empty li{margin:4px 0}
+.loading{background:var(--box);border-radius:var(--r);padding:44px 28px;text-align:center}
+.eye{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--olive);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading p{margin:6px 0;color:var(--muted)}
+.loading .msg{color:var(--ink);font-weight:600;font-size:17px}
+@media (prefers-reduced-motion:reduce){.eye{animation-duration:3s}.drop{transition:none}}
+
+.sec{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin:0 0 16px}
+.sec>h2{margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:.12em;color:var(--olive)}
+.head{background:var(--band);color:#F2EADE;border:0}
+.head .who{font-family:Archivo;font-weight:900;text-transform:uppercase;font-size:clamp(26px,4vw,40px);line-height:1.05;margin:0}
+.head .job{color:var(--gold);font-weight:600;margin:6px 0 14px}
+.head .verdict{font-size:17.5px;margin:0}
+.quote2{border-inline-start:4px solid var(--olive);padding:2px 0 2px 16px;font-size:17px}
+.scores{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.score{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px}
+.score .top{display:flex;justify-content:space-between;align-items:baseline}
+.score .nm{font-family:Archivo;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:14px}
+.score .num{font-family:Archivo;font-weight:900;font-size:26px}
+.pips{display:flex;gap:4px;margin:8px 0}
+.pips b{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.pips b.on{background:var(--c)}
+.score p{margin:0;font-size:14.5px;color:var(--muted)}
+.s-lo{--c:var(--red)} .s-mid{--c:var(--amber)} .s-hi{--c:var(--green)}
+.s-lo .num{color:var(--red)} .s-mid .num{color:var(--amber)} .s-hi .num{color:var(--green)}
+.issue{border:1px solid var(--line);border-inline-start:6px solid var(--c);border-radius:12px;padding:16px;margin:0 0 12px;background:var(--paper)}
+.issue.red{--c:var(--red)} .issue.amber{--c:var(--amber)}
+.tag{display:inline-block;font:800 11px Archivo;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--c);border-radius:999px;padding:3px 10px;margin-inline-end:8px}
+.dark-tag{color:#161517}
+.issue .sect{font-weight:700;font-size:14px;color:var(--muted)}
+.issue h3{margin:8px 0 4px;font-size:17px;text-transform:none;font-family:Inter;font-weight:600}
+.issue .why{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ba div{border-radius:9px;padding:10px 12px;font-size:14.5px}
+.ba .b{background:var(--red-soft)} .ba .a{background:var(--green-soft)}
+.ba small{display:block;font:800 11px Archivo;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.ba .b small{color:var(--red)} .ba .a small{color:var(--green)}
+.ats{display:grid;gap:8px}
+.ats div{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start;padding:10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.pill{font:800 11px Archivo;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;grid-row:span 2}
+.pill.pass{background:var(--green-soft);color:var(--green)} .pill.fail{background:var(--red-soft);color:var(--red)} .pill.check{background:var(--amber-soft);color:var(--amber)}
+.ats b{font-weight:600} .ats span.fx{color:var(--muted);font-size:14.5px}
+.kw{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kw h3{margin:0 0 8px;font-size:13px;letter-spacing:.1em;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:4px 11px;border-radius:999px;font-size:14px;font-weight:500}
+.chip.m{background:var(--green-soft);color:var(--green)} .chip.x{background:var(--red-soft);color:var(--red)}
+.copyrow{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.copyrow p{margin:0;font-size:16.5px}
+.count{font-size:13px;color:var(--muted);margin:8px 0 0}
+.qs{margin:0;padding-inline-start:22px} .qs li{margin:6px 0}
+.cvtools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.cvtools .hint{margin:0;flex:1;min-width:200px}
+.sheet{background:var(--sheet);color:var(--sheet-ink);border:1px solid var(--line);border-radius:6px;padding:clamp(18px,4vw,40px);font:14.5px/1.5 Calibri,Inter,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.sheet .nm{font:700 24px Calibri,Inter,sans-serif;margin:0}
+.sheet .ct{margin:2px 0 14px;font-size:13.5px;color:#444}
+.sheet h4{margin:16px 0 6px;font:700 13.5px Calibri,Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;border-bottom:1.5px solid #222;padding-bottom:2px}
+.sheet .row{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-weight:700}
+.sheet .row span:last-child{font-weight:400;white-space:nowrap}
+.sheet .sub{color:#444}
+.sheet ul{margin:3px 0 0;padding-inline-start:20px} .sheet li{margin:2px 0}
+.sheet p{margin:3px 0}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
+.sheet mark{background:#FFF1A8;color:#222}
+.desk{background:var(--olive-soft);border:0}
+.desk p{margin:0;font-size:17px}
+.desk .sig{margin-top:10px;font:700 13px Archivo;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+footer{background:var(--band);color:#CFC7B9;padding:26px 24px;text-align:center;font-size:14px}
+footer a{color:var(--gold);text-decoration:none;margin:0 8px;font-weight:600}
+footer a:hover{text-decoration:underline}
+footer p{margin:6px 0}
+
+@media(max-width:900px){
+  .band-in{grid-template-columns:1fr;gap:22px}
+  .quote{justify-self:start}
+  main{grid-template-columns:1fr;padding:18px 16px 40px}
+  .panel{position:static}
+  .theme{top:10px}
+}
+@media(max-width:560px){.ba,.kw{grid-template-columns:1fr}.band-in{padding:46px 18px 28px}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <button class="theme" id="themeBtn" type="button" aria-label="Switch between light and dark mode">Dark mode</button>
+  <div class="band-in">
+    <div>
+      <p class="eyebrow">HR-EYE · MERYHAN MAGDY</p>
+      <h1>HR-Eye<br>CV Check</h1>
+    </div>
+    <blockquote class="quote" style="margin:0">
+      <p class="ar" lang="ar" dir="rtl">«مش انت اللي اترفضت… الـCV اللي مش عارف يحكي حكايتك.»</p>
+      <p class="by">— Meryhan Magdy</p>
+    </blockquote>
+  </div>
+</header>
+
+<main>
+  <!-- INPUTS -->
+  <section class="panel" aria-labelledby="inTitle">
+    <h2 id="inTitle">Your CV</h2>
+    <div class="err" id="err" role="alert"></div>
+
+    <div class="field">
+      <div class="tabs" role="tablist" aria-label="How to add your CV">
+        <button class="tab" role="tab" id="tabUp" aria-selected="true" aria-controls="boxUp" type="button">Upload file</button>
+        <button class="tab" role="tab" id="tabPaste" aria-selected="false" aria-controls="boxPaste" type="button">Paste text</button>
+      </div>
+      <div id="boxUp" role="tabpanel" aria-labelledby="tabUp">
+        <div class="drop" id="drop" tabindex="0" role="button" aria-label="Upload your CV. PDF or Word file.">
+          <strong>Drop your CV here, or tap to choose</strong>
+          <span>PDF or Word (.docx). Scans and photos work too.</span>
+          <span class="fname" id="fname"></span>
+          <span class="fstat" id="fstat"></span>
+        </div>
+        <input id="file" type="file" hidden accept=".pdf,.docx,.png,.jpg,.jpeg,.webp,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*">
+      </div>
+      <div id="boxPaste" role="tabpanel" aria-labelledby="tabPaste" hidden>
+        <label class="label" for="paste" style="position:absolute;left:-9999px">CV text</label>
+        <textarea id="paste" style="min-height:220px" placeholder="Paste your full CV text here"></textarea>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label" for="job">Target job title <i>required</i></label>
+      <input id="job" type="text" maxlength="120" placeholder="e.g. Marketing Specialist" autocomplete="off">
+      <p class="hint">One job title. A CV written for one job beats a CV written for every job.</p>
+    </div>
+
+    <div class="field">
+      <label class="label" for="ad">Job ad <i>optional</i></label>
+      <textarea id="ad" maxlength="12000" placeholder="Paste the job ad here"></textarea>
+      <p class="hint">Paste a real ad and I will check your keywords against it.</p>
+    </div>
+
+    <button class="btn block" id="go" type="button">Check my CV</button>
+    <p class="fine">Nothing is saved. Your CV is read once, then forgotten.</p>
+  </section>
+
+  <!-- REPORT -->
+  <section class="report" id="report" aria-live="polite">
+    <div class="empty">
+      <h2>See your CV the way I do</h2>
+      <p style="margin:0">In about a minute you get:</p>
+      <ul>
+        <li>A verdict and what a recruiter sees in the first minute</li>
+        <li>Six HR-Eye scores, from 1 (needs work) to 5 (ready)</li>
+        <li>Your top issues, with Before and After lines</li>
+        <li>An ATS checklist and a keyword check</li>
+        <li>A new summary and a LinkedIn headline</li>
+        <li>A full improved CV you can download as Word</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><a href="https://linkedin.com/in/meryhan-magdy-a4b63718b" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://instagram.com/meryhan96" target="_blank" rel="noopener">Instagram</a></p>
+  <p>© 2026 Meryhan Magdy · HR-Eye method · <a href="https://meryhanmagdy.github.io" style="margin:0">meryhanmagdy.github.io</a></p>
+</footer>
+
+<script>
+/* ============ CONFIG: set this to your deployed Worker URL ============ */
+const WORKER_URL = "https://hr-eye-cv-check.meryhanmagdy96.workers.dev";
+/* ====================================================================== */
+
+const CDN = {
+  pdf: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+  pdfWorker: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js",
+  mammoth: "https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js",
+  docx: "https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js",
+};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ph = (s) => esc(s).replace(/\[[^\]\n]{1,80}\]/g, "<mark>$&</mark>"); // highlight [placeholders]
+
+const loaded = {};
+function loadScript(src) {
+  return (loaded[src] ||= new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = src; s.onload = res; s.onerror = () => rej(new Error("Could not load a helper library. Check your connection."));
+    document.head.appendChild(s);
+  }));
+}
+
+/* ---------- theme ---------- */
+const root = document.documentElement;
+function setTheme(t) { root.dataset.theme = t; $("themeBtn").textContent = t === "dark" ? "Light mode" : "Dark mode"; }
+setTheme(matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+$("themeBtn").onclick = () => setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+
+/* ---------- inputs ---------- */
+let cv = null;            // { text, images, source }
+let mode = "upload";
+
+function setMode(m) {
+  mode = m;
+  $("tabUp").setAttribute("aria-selected", m === "upload");
+  $("tabPaste").setAttribute("aria-selected", m === "paste");
+  $("boxUp").hidden = m !== "upload";
+  $("boxPaste").hidden = m !== "paste";
+}
+$("tabUp").onclick = () => setMode("upload");
+$("tabPaste").onclick = () => setMode("paste");
+
+const drop = $("drop"), fileIn = $("file");
+drop.onclick = () => fileIn.click();
+drop.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileIn.click(); } };
+["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", (e) => { const f = e.dataTransfer.files[0]; if (f) handleFile(f); });
+fileIn.onchange = () => { if (fileIn.files[0]) handleFile(fileIn.files[0]); };
+
+function showErr(m) { $("err").textContent = m || ""; }
+
+async function handleFile(f) {
+  showErr(""); cv = null;
+  $("fname").textContent = f.name;
+  $("fstat").textContent = "Reading…";
+  if (f.size > 12 * 1024 * 1024) { $("fstat").textContent = ""; return showErr("That file is over 12 MB. Try a smaller one."); }
+  try {
+    const n = f.name.toLowerCase();
+    if (n.endsWith(".pdf") || f.type === "application/pdf") cv = await readPdf(f);
+    else if (n.endsWith(".docx")) cv = await readDocx(f);
+    else if (/\.(png|jpe?g|webp)$/.test(n) || f.type.startsWith("image/")) cv = await readImage(f);
+    else if (n.endsWith(".doc")) throw new Error("Old .doc files can't be read. Save it as .docx or PDF, or paste the text.");
+    else throw new Error("Please upload a PDF or Word (.docx) file.");
+    const words = cv.text ? cv.text.split(/\s+/).filter(Boolean).length : 0;
+    $("fstat").textContent = cv.images.length
+      ? "Looks like a scan. I'll read it as an image."
+      : `Read ${words.toLocaleString()} words.`;
+  } catch (e) {
+    cv = null; $("fstat").textContent = ""; showErr(e.message || "I could not read that file.");
+  }
+}
+
+async function readPdf(file) {
+  await loadScript(CDN.pdf);
+  pdfjsLib.GlobalWorkerOptions.workerSrc = CDN.pdfWorker;
+  const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+  let text = "";
+  for (let p = 1; p <= Math.min(pdf.numPages, 8); p++) {
+    const tc = await (await pdf.getPage(p)).getTextContent();
+    let lastY = null, line = "";
+    for (const it of tc.items) {
+      const y = it.transform ? Math.round(it.transform[5]) : lastY;
+      if (lastY !== null && Math.abs(y - lastY) > 3) { text += line.trimEnd() + "\n"; line = ""; }
+      line += it.str + (it.hasEOL ? "\n" : "");
+      lastY = y;
+    }
+    text += line.trimEnd() + "\n\n";
+  }
+  text = text.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+  if (text.replace(/\s/g, "").length >= 150) return { text, images: [], source: "pdf-text" };
+  // scanned: render first pages as images
+  const images = [];
+  for (let p = 1; p <= Math.min(pdf.numPages, 3); p++) {
+    const page = await pdf.getPage(p);
+    const vp = page.getViewport({ scale: 1.5 });
+    const c = document.createElement("canvas");
+    c.width = vp.width; c.height = vp.height;
+    await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+    images.push({ mediaType: "image/jpeg", data: c.toDataURL("image/jpeg", 0.8).split(",")[1] });
+  }
+  return { text: "", images, source: "scanned-pdf" };
+}
+
+async function readDocx(file) {
+  await loadScript(CDN.mammoth);
+  const { value } = await mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
+  const text = value.replace(/\n{3,}/g, "\n\n").trim();
+  if (text.length < 80) throw new Error("I found almost no text in that Word file. Try pasting the text instead.");
+  return { text, images: [], source: "docx" };
+}
+
+async function readImage(file) {
+  const bmp = await createImageBitmap(file);
+  const k = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement("canvas");
+  c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  return { text: "", images: [{ mediaType: "image/jpeg", data: c.toDataURL("image/jpeg", 0.85).split(",")[1] }], source: "image" };
+}
+
+/* ---------- run ---------- */
+const MSGS = ["Reading your CV like a recruiter…", "Looking at the first thing I see…", "Hunting for proof, not duties…", "Checking dates, typos and keywords…", "Rewriting your bullets…", "Building your improved CV…"];
+let msgTimer;
+let lastReport = null;
+
+$("go").onclick = async () => {
+  showErr("");
+  const job = $("job").value.trim();
+  let payload;
+  if (mode === "paste") {
+    const t = $("paste").value.trim();
+    if (t.length < 80) return showErr("Paste your full CV text first (at least a few lines).");
+    payload = { cvText: t, images: [], source: "pasted" };
+  } else {
+    if (!cv) return showErr("Upload your CV first, or switch to Paste text.");
+    payload = { cvText: cv.text, images: cv.images, source: cv.source };
+  }
+  if (job.length < 2) { $("job").focus(); return showErr("Type one target job title. I need it to judge your CV."); }
+  if (/YOUR-SUBDOMAIN/.test(WORKER_URL)) return showErr("Setup missing: set WORKER_URL at the top of the script in cv-check.html.");
+
+  $("go").disabled = true; $("go").textContent = "Checking…";
+  const rep = $("report");
+  rep.innerHTML = `<div class="loading"><div class="eye" aria-hidden="true"></div><p class="msg" id="lmsg">${MSGS[0]}</p><p>This takes about a minute. Please keep this page open.</p></div>`;
+  let i = 0; clearInterval(msgTimer);
+  msgTimer = setInterval(() => { const el = $("lmsg"); if (el) el.textContent = MSGS[++i % MSGS.length]; }, 6000);
+  if (matchMedia("(max-width:900px)").matches) rep.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  try {
+    const res = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...payload, jobTitle: job, jobAd: $("ad").value.trim() }),
+    });
+    const raw = await res.text();
+    let data = {};
+    try { data = JSON.parse(raw); } catch (_) {}
+    if (!res.ok || data.error) throw new Error(data.error || (res.status === 403 ? "This tool only works from meryhanmagdy.github.io." : "Something went wrong. Please try again."));
+    if (!data.report) throw new Error("I did not get a report back. Please try again.");
+    lastReport = data.report;
+    render(lastReport);
+    rep.scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (e) {
+    showErr(e.message === "Failed to fetch" ? "I could not reach the server. Check your connection and try again." : e.message);
+    rep.innerHTML = `<div class="empty"><h2>Let's try again</h2><p style="margin:0">Nothing was saved. Fix the note above and press Check my CV.</p></div>`;
+  } finally {
+    clearInterval(msgTimer);
+    $("go").disabled = false; $("go").textContent = "Check my CV";
+  }
+};
+
+/* ---------- render ---------- */
+const SCORE_NAMES = [["target", "Target", "What job do you want?"], ["fit", "Fit", "Must-haves met?"], ["proof", "Proof", "Numbers, not duties"], ["timeline", "Timeline", "Easy to follow?"], ["trust", "Trust", "Typos, consistency"], ["findable", "Findable", "Can ATS find you?"]];
+
+function render(r) {
+  const dark = root.dataset.theme === "dark" ? " dark-tag" : "";
+  const scores = SCORE_NAMES.map(([k, n]) => {
+    const s = r.scores?.[k] || { score: 1, note: "" };
+    const cls = s.score <= 2 ? "s-lo" : s.score === 3 ? "s-mid" : "s-hi";
+    return `<div class="score ${cls}"><div class="top"><span class="nm">${n}</span><span class="num">${s.score}<small style="font:500 13px Inter;color:var(--muted)">/5</small></span></div>
+      <div class="pips" aria-hidden="true">${[1, 2, 3, 4, 5].map((i) => `<b class="${i <= s.score ? "on" : ""}"></b>`).join("")}</div><p>${esc(s.note)}</p></div>`;
+  }).join("");
+
+  const issues = (r.issues || []).map((x) => `
+    <article class="issue ${x.severity === "red" ? "red" : "amber"}">
+      <span class="tag${dark}">${x.severity === "red" ? "Red" : "Amber"}</span><span class="sect">${esc(x.section)}</span>
+      <h3>${esc(x.problem)}</h3><p class="why">${esc(x.why_it_hurts)}</p>
+      <div class="ba"><div class="b"><small>Before</small>${esc(x.before)}</div><div class="a"><small>After</small>${ph(x.after)}</div></div>
+    </article>`).join("");
+
+  const ats = (r.ats_checklist || []).map((a) => {
+    const st = ["pass", "fail", "check"].includes(a.status) ? a.status : "check";
+    return `<div><span class="pill ${st}">${st === "check" ? "Check" : st}</span><b>${esc(a.item)}</b><span class="fx">${esc(a.fix)}</span></div>`;
+  }).join("");
+
+  const kw = r.keywords || {};
+  const chips = (arr, c) => (arr || []).length ? (arr || []).map((k) => `<span class="chip ${c}">${esc(k)}</span>`).join("") : `<span class="hint">None</span>`;
+  const kwNote = kw.source === "ad" ? "Checked against your job ad." : `No ad pasted, so these are typical keywords for ${esc(r.target_job)}.`;
+
+  const headline = r.linkedin_headline || "";
+  const cvp = r.improved_cv || { sections: [] };
+
+  $("report").innerHTML = `
+    <section class="sec head"><p class="who">${esc(r.candidate_name)}</p><p class="job">Target: ${esc(r.target_job)}</p><p class="verdict">${esc(r.verdict)}</p></section>
+    <section class="sec"><h2>What I see in the first minute</h2><p class="quote2" style="margin:0">${esc(r.first_minute)}</p></section>
+    <section class="sec"><h2>Your six HR-Eye scores</h2><div class="scores">${scores}</div></section>
+    <section class="sec"><h2>What to fix first</h2>${issues}</section>
+    <section class="sec"><h2>ATS checklist</h2><div class="ats">${ats}</div></section>
+    <section class="sec"><h2>Keywords</h2><p class="hint" style="margin:0 0 12px">${kwNote}</p>
+      <div class="kw"><div><h3 style="color:var(--green)">Matched</h3><div class="chips">${chips(kw.matched, "m")}</div></div><div><h3 style="color:var(--red)">Missing</h3><div class="chips">${chips(kw.missing, "x")}</div></div></div></section>
+    <section class="sec"><h2>New summary</h2><div class="copyrow"><p>${ph(r.new_summary)}</p><button class="btn ghost" data-copy="summary" type="button">Copy</button></div>
+      <p class="count">${(r.new_summary || "").split(/\s+/).filter(Boolean).length} words</p></section>
+    <section class="sec"><h2>LinkedIn headline</h2><div class="copyrow"><p>${ph(headline)}</p><button class="btn ghost" data-copy="headline" type="button">Copy</button></div>
+      <p class="count">${headline.length} / 220 characters</p></section>
+    <section class="sec"><h2>Answer these to fill the [placeholders]</h2><ol class="qs">${(r.questions || []).map((q) => `<li>${ph(q)}</li>`).join("")}</ol></section>
+    <section class="sec"><h2>Your improved CV</h2>
+      <div class="cvtools"><button class="btn" id="dl" type="button">Download Word (.docx)</button><p class="hint">One column, standard headings. <mark>Highlighted</mark> text is a placeholder: replace it with your real answer, then remove the highlight.</p></div>
+      ${sheet(cvp)}</section>
+    <section class="sec desk"><h2 style="color:var(--ink)">From my recruiting desk</h2><p>${esc(r.desk_note)}</p><p class="sig">Meryhan Magdy · HR-Eye</p></section>`;
+
+  document.querySelectorAll("[data-copy]").forEach((b) => b.onclick = async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy === "summary" ? r.new_summary : headline); b.textContent = "Copied"; }
+    catch (_) { b.textContent = "Select and copy"; }
+    setTimeout(() => (b.textContent = "Copy"), 1800);
+  });
+  $("dl").onclick = downloadDocx;
+}
+
+function sheet(cvp) {
+  const secs = (cvp.sections || []).map((s) => {
+    const es = (s.entries || []).map((e) => {
+      const head = e.title || e.org || e.dates
+        ? `<div class="row"><span>${ph([e.title, e.org].filter(Boolean).join(" | "))}</span><span>${ph([e.location, e.dates].filter(Boolean).join(" · "))}</span></div>` : "";
+      const t = e.text ? `<p>${ph(e.text)}</p>` : "";
+      const b = (e.bullets || []).length ? `<ul>${e.bullets.map((x) => `<li>${ph(x)}</li>`).join("")}</ul>` : "";
+      return head + t + b;
+    }).join("");
+    return `<h4>${esc(s.heading)}</h4>${es}`;
+  }).join("");
+  return `<div class="sheet"><p class="nm">${ph(cvp.name)}</p><p class="ct">${ph(cvp.contact_line)}</p>${secs}</div>`;
+}
+
+/* ---------- Word export (one column, text only, standard headings) ---------- */
+async function downloadDocx() {
+  const btn = $("dl"); btn.disabled = true; const old = btn.textContent; btn.textContent = "Building…";
+  try {
+    await loadScript(CDN.docx);
+    const blob = await docx.Packer.toBlob(buildDocx(lastReport.improved_cv, docx));
+    const name = (lastReport.improved_cv.name || lastReport.candidate_name || "CV").replace(/\[|\]/g, "").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "CV";
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = `${name}-CV-HR-Eye.docx`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  } catch (e) { showErr(e.message || "Could not build the Word file."); }
+  btn.disabled = false; btn.textContent = old;
+}
+
+function buildDocx(cvp, d) {
+  const { Document, Paragraph, TextRun, BorderStyle, TabStopType } = d;
+  const FONT = "Calibri", BODY = 22; // 11 pt
+  const RIGHT = 9900;                // A4 text width with 0.8" margins
+  const runs = (text, o = {}) => String(text ?? "").split(/(\[[^\]\n]{1,80}\])/).filter(Boolean).map((p) =>
+    new TextRun({ text: p, font: FONT, size: o.size || BODY, bold: o.bold, color: o.color, highlight: /^\[.*\]$/.test(p) ? "yellow" : undefined }));
+  const out = [];
+  out.push(new Paragraph({ spacing: { after: 40 }, children: runs(cvp.name, { size: 40, bold: true }) }));
+  out.push(new Paragraph({ spacing: { after: 160 }, children: runs(cvp.contact_line, { size: 21 }) }));
+  for (const s of cvp.sections || []) {
+    out.push(new Paragraph({
+      spacing: { before: 220, after: 80 }, keepNext: true,
+      border: { bottom: { style: BorderStyle.SINGLE, size: 8, color: "222222", space: 1 } },
+      children: [new TextRun({ text: String(s.heading || "").toUpperCase(), font: FONT, size: 24, bold: true })],
+    }));
+    for (const e of s.entries || []) {
+      const left = [e.title, e.org].filter(Boolean).join(" | ");
+      const right = [e.location, e.dates].filter(Boolean).join(" · ");
+      if (left || right) {
+        out.push(new Paragraph({
+          spacing: { before: 100, after: 20 }, keepNext: true,
+          tabStops: [{ type: TabStopType.RIGHT, position: RIGHT }],
+          children: [...runs(left, { bold: true }), new TextRun({ text: "\t", font: FONT }), ...runs(right)],
+        }));
+      }
+      if (e.text) out.push(new Paragraph({ spacing: { after: 40 }, children: runs(e.text) }));
+      for (const b of e.bullets || []) out.push(new Paragraph({ bullet: { level: 0 }, spacing: { after: 20 }, children: runs(b) }));
+    }
+  }
+  return new Document({
+    creator: "HR-Eye CV Check", title: `${cvp.name || "CV"}`,
+    styles: { default: { document: { run: { font: FONT, size: BODY } } } },
+    sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1000, bottom: 1000, left: 1150, right: 1150 } } }, children: out }],
+  });
+}
+</script>
+</body>
+</html>
